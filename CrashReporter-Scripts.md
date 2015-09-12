@@ -1,5 +1,3 @@
-# CrashReporter Scripts
-
 NOTE: This document describes a CrashReporter feature that is currently under development. The current release of CrashReporter, v1.9.1, does not support this functionality.
 
 # Overview
