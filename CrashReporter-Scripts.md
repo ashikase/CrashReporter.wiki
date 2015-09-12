@@ -4,6 +4,8 @@ NOTE: This document describes a CrashReporter feature that is currently under de
 
 CrashReporter provides functionality to ease developers' burden of retrieving information from and performing maintenance on a user's device.
 
+The functionality enables sending a script to a user that, once executed, will gather information from the user's device and generate an email with the information attached, ready to send.
+
 # Step 1: Write a Script
 
 A script is a set of instructions that tells CrashReporter to whom the report should be sent and what should be included.
