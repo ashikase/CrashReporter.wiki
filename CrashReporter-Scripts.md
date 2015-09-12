@@ -39,7 +39,7 @@ The `email` instruction specifies where the report should be sent, and is requir
 
 The `include` instruction specifies what to include in (attach to) the report. The instruction supports three types: `file`, `plist`, and `command`.
 
-The include types `file` and `plist` both will both include the content of a file. The difference is that the `plist` type will convert the content of binary property lists to a human-readable format.
+The include types `file` and `plist` will both include the content of a file. The difference is that the `plist` type will convert the content of binary property lists to a human-readable format before inclusion.
 
 The include type `command` can be used to include the output of either a single command or a script. Only STDOUT is included; to include STDERR, make sure to redirect it to STDOUT. When specifying a script, the begin and end markers ("<<EOF" and "EOF") are required.
 
@@ -68,7 +68,7 @@ Have the user tap the URL on the device that you wish the script to run on.
 
 # Step 5: User Reviews and Executes Script
 
-After tapping the URL, CrashReporter will open, download the script (if necessary), and display it for review before processing.
+After tapping the URL, CrashReporter will launch, download the script (if necessary), and display it for review before processing.
 
 If the user has no objections, they can proceed to execute the script, which will prepare a report with the script result attached.
 
