@@ -2,7 +2,7 @@
 
 This isn't about the moral issue with piracy. I believe that most people that pirate know that what they are doing is wrong.
 
-This is about the crashes and other undesired behavior one may experience when using pirated jailbreak software on a jailbroken iOS device. One reason for this is anti-piracy measures (i.e. DRM) implemented by the developer. Another reason, discussed here, is due to pirated software breaking something I refer to here as "conflict detection".
+This is about the crashes and other undesired behavior one may experience when using pirated jailbreak software on a jailbroken iOS device. One reason for this is anti-piracy measures (i.e. DRM) implemented by the developer. Another reason, discussed here, is due to pirated software breaking something I refer to as "conflict detection".
 
 ## A Story of Tweaks
 
@@ -22,7 +22,7 @@ Let's say that we have two tweaks, "Tweak A" and "Tweak B", that are set to conf
 
 ## How it Works
 
-All Debian packages are given a unique identifier (package id). Two different packages can have the same name (i.e. they could both be called "Tweak A"), but they cannot have the same identifier.
+All Debian packages are given a unique identifier. Two different packages can have the same name (i.e. they could both be called "Tweak A"), but they cannot have the same identifier.
 
 For our example scenario, the package identifier for "Tweak A" is "com.company.tweak-a", and for "Tweak B", "com.company.tweak-b". If the developer of "Tweak A" wants to make it conflict with "Tweak B", s/he can do so by adding the following to the package's `control` file (which contains information about the package):
 
