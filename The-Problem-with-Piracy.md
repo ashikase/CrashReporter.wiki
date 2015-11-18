@@ -1,60 +1,57 @@
-# The Problem with Piracy
+# The Technical Problem with Piracy
+
+This isn't about the moral issue with piracy. I believe that most people that pirate know that what they are doing is wrong.
+
+This is about the crashes and other undesired behavior one may experience when using pirated jailbreak software on a jailbroken iOS device. One reason for this is anti-piracy measures (i.e. DRM) implemented by the developer. Another reason, discussed here, is due to pirated software breaking something I refer to here as "conflict detection".
 
 ## A Story of Tweaks
 
-The world of iOS jailbreak is a fragile ecosystem. Much of the software that is available includes what are known as tweaks. Like add-ons for web browsers, tweaks modify the behavior of the app that they target. And just like add-ons, if not design properly, tweaks can cause the targetted app to behave oddly, or worse, to crash.
+Much of the software available on jailbroken devices is what is known as tweaks. Like add-ons for web browsers, tweaks modify the behavior of the app that they target. And just like add-ons, if not designed properly, tweaks can cause the targeted app to behave oddly, or worse, to crash.
 
-When just one tweak is targetting a given app, it only needs to worry about working properly with just that app. When two tweaks target the same app, they have to work with both the targetted app, *and* with each other. When three or more tweaks target the same app... things can get complicated pretty quickly.
+When just one tweak is targeting a given app, that tweak only needs to worry about working properly with the app itself. When two tweaks target the same app, they have to work with both the targeted app, *and* with each other. When three or more tweaks target the same app... things can get complicated pretty quickly.
 
-Sometimes, for whatever reason, it simply is not possible for two tweaks to work together. Say we have two tweaks that won't work together, packaged as Package X and Package Y. To prevent a user from accidentally installing the two tweaks together, the developer of Package X can add a rule to the package, stating:
+Sometimes, for whatever reason, it simply is not possible for two tweaks to work together. Fortunately, there is a way for developers to prevent users from having both packages installed at the same time.
 
-     I conflict with Package Y
+## Conflict Detection
 
-Dpkg, the package tool behind Cydia, will see this rule and either warn the user or automatically uninstall Package Y to prevent issues.
+Tweaks (and other software) are installed on a device via something called a package, specifically a Debian package (.deb file).
 
-So far, so good.
+The Debian package format provides a way to have two packages "conflict". Two packages that conflict cannot be installed on the same device at the same time.
+
+Let's say that we have two tweaks, "Tweak A" and "Tweak B", that are set to conflict. If "Tweak A" is currently installed, and the user attempts to install "Tweak B", they will be told that they must uninstall "Tweak A".
+
+## How it Works
+
+All Debian packages are given a unique identifier (package id). Two different packages can have the same name (i.e. they could both be called "Tweak A"), but they cannot have the same identifier.
+
+For our example scenario, the package identifier for "Tweak A" is "com.company.tweak-a", and for "Tweak B", "com.company.tweak-b". If the developer of "Tweak A" wants to make it conflict with "Tweak B", s/he can do so by adding the following to the package's `control` file (which contains information about the package):
+
+    Conflicts: com.company.tweak-b
+
+And thus, problem solved. Users will not be able to have both tweaks installed at the same time, and thus will not experience trouble due to the known incompatibility.
 
 ## Pirates Break the System
 
-Many of the piracy repositories rename packages. One reason they do this is so that users do not receive notices of updates that they cannot install.
+Many of the pirate repositories change the package identifiers. They do this presumably so that when the official package is updated, users of the pirated version will not receive a notification (as they do not own the official version and thus will not be able to install it).
 
-Say a user has two repositories enabled: Repo A, which has a legal copy of Package X, and Repo B, which has a pirated copy. If the user installs the pirated copy, and then an update to the legal version is released, the user will receive a notification of the update but will not be able to install it (since they haven't bought the package). By changing the name of the package, this issue goes away.
+Say that some pirate repository releases a pirated version of "Tweak B" with the package identifier "com.pirate.tweak-b". If a user has "Tweak A" installed, and tries to install the pirated version of "Tweak B"... the system will allow it. To the system, "com.company.tweak-b" and "com.pirate.tweak-b" are two completely different packages, and "Tweak A" is only set to conflict with "com.company.tweak-b".
 
-## What's in a Name?
+Now the user has two tweaks installed that are known to be incompatible. The user will experience trouble.
 
-Dpkg uses names to identify packages. If a package's name is changed, dpkg will see it as a different package.
+In theory, the developer of "Tweak A" could set the following:
 
-If a piracy repository releases a copy of Package Y renamed as Package lol.Y, and a user installs Package lol.Y, and then tries to install Package X... dpkg will happily allow it.
+    Conflicts: com.company.tweak-b, com.pirate.tweak-b
 
-Why?
+... but there are many pirate repositories, each using different package identifiers, and new repositories can be formed at any time. It simply is not possible to guard against all of them.
 
-Package X's rule stated:
+(Unfortunately, the Debian package format does not allow wildcards such as "*.tweak-b", and even if it did, there is nothing that says that the pirated version must include "tweak-b" in the identifier.)
 
-    I conflict with Package Y
+## Advice
 
-... it did not say:
+If you want to avoid such issues, don't pirate.
 
-    I conflict with Package lol.Y
+If you want to pirate in order to "try before buying", realize that pirated versions may not function the same as official versions. Never have more than one pirated package installed at a time. Do not install packages from a repository that changes the identifiers of packages (if the package identifier includes the pirate repository's name, it has likely been changed).
 
-## Pirates Try to Fix It
+If you insist on having multiple pirated packages installed and using repositories that change identifiers, never install packages from more than one such repository. Having packages installed from multiple identifier-changing pirate repositories increases the chance of issues occurring.
 
-A smart piracy reporitory will update the rule so their own pirated copies will work with each other. So a pirated copy of Package X, Package lol.X, might contain two rules:
-
-    I conflict with Package Y
-    I conflict with Package lol.Y
-
-The user can install Package lol.X instead of Package X, and then dpkg will properly warn the user if they try to install either Package Y or Package lol.Y.
-
-## But...
-
-What happens, though, if the user, having now installed Package lol.X, enables a third repository, piracy repository Repo C, and tries to install Repo C's version of Package Y, called Package wtf.Y?
-
-Dpkg allows it.... afterall, its name is Package wtf.Y, not Package Y or Package lol.Y.
-
-## The Bottom Line
-
-No matter what your reason for pirating is, if you use pirated packages, there is the possiblity that you will experience issues that you would not have experienced had you installed legal copies.
-
-If you're going to pirate, don't. If you're still going to pirate, never enable more than one piracy repository.
-
-If you are pirating in order to try out a package before purchasing, never have more than one pirated package installed at a time. Even with just one pirated package installed, though, it is still possible that you will run into issues that do not exist in the legal copy.
+And finally, when something goes wrong, don't expect help from the developers whose software you are pirating.
