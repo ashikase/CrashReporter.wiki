@@ -1,4 +1,4 @@
-## The Technical Problem
+## The Problem
 
 This isn't about the moral issue with piracy. I believe that most people that pirate know that what they are doing is wrong.
 
